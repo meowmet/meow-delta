@@ -1,0 +1,7 @@
+m_5470c7369065_g1.jsonl: side 1, 2441 ticks compared (2401 with orders), draft same, orders first differ at tick 40, engine hash matches -> NO MATCH
+m_5470c7369065_g2.jsonl: side 0, 2719 ticks compared (2679 with orders), draft same, orders first differ at tick 40, engine hash matches -> NO MATCH
+m_c58e7523a4a3_g1.jsonl: side 1, 1388 ticks compared (1348 with orders), draft same, orders first differ at tick 40, engine hash matches -> NO MATCH
+m_c58e7523a4a3_g2.jsonl: side 0, 1381 ticks compared (1341 with orders), draft same, orders first differ at tick 40, engine hash matches -> NO MATCH
+m_caa24899ccde_g1.jsonl: side 0, 2727 ticks compared (2687 with orders), draft same, orders first differ at tick 79, engine hash matches -> NO MATCH
+m_caa24899ccde_g2.jsonl: side 1, 4509 ticks compared (4469 with orders), draft same, orders first differ at tick 79, engine hash matches -> NO MATCH
+RESULT: at least one replay did not match.

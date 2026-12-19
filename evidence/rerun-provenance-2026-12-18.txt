@@ -1,0 +1,17 @@
+2026-12-18T13:20:05Z
+m_5470c7369065_g1.jsonl: side 1, 2441 of 2441 ticks compared (2401 with orders), draft same, orders identical on every tick, engine hash matches, result matches -> MATCH
+m_5470c7369065_g2.jsonl: side 0, 2719 of 2719 ticks compared (2679 with orders), draft same, orders identical on every tick, engine hash matches, result matches -> MATCH
+m_c58e7523a4a3_g1.jsonl: side 1, 1388 of 1388 ticks compared (1348 with orders), draft same, orders identical on every tick, engine hash matches, result matches -> MATCH
+m_c58e7523a4a3_g2.jsonl: side 0, 1381 of 1381 ticks compared (1341 with orders), draft same, orders identical on every tick, engine hash matches, result matches -> MATCH
+m_caa24899ccde_g1.jsonl: side 0, 2727 of 2727 ticks compared (2687 with orders), draft same, orders identical on every tick, engine hash matches, result matches -> MATCH
+m_caa24899ccde_g2.jsonl: side 1, 4509 of 4509 ticks compared (4469 with orders), draft same, orders identical on every tick, engine hash matches, result matches -> MATCH
+RESULT: 6 MATCH, 0 NO MATCH, 0 INVALID of 6 replay(s). The controller reproduced every recorded order in every replay given.
+exit 0
+m_5470c7369065_g1.jsonl: side 1, 2441 of 2441 ticks compared (2401 with orders), orders first differ at tick 40 -> NO MATCH
+m_5470c7369065_g2.jsonl: side 0, 2719 of 2719 ticks compared (2679 with orders), orders first differ at tick 40 -> NO MATCH
+m_c58e7523a4a3_g1.jsonl: side 1, 1388 of 1388 ticks compared (1348 with orders), orders first differ at tick 40 -> NO MATCH
+m_c58e7523a4a3_g2.jsonl: side 0, 1381 of 1381 ticks compared (1341 with orders), orders first differ at tick 40 -> NO MATCH
+m_caa24899ccde_g1.jsonl: side 0, 2727 of 2727 ticks compared (2687 with orders), orders first differ at tick 79 -> NO MATCH
+m_caa24899ccde_g2.jsonl: side 1, 4509 of 4509 ticks compared (4469 with orders), orders first differ at tick 79 -> NO MATCH
+RESULT: 0 MATCH, 6 NO MATCH, 0 INVALID of 6 replay(s). At least one replay did not match or was not a complete replay.
+exit 1

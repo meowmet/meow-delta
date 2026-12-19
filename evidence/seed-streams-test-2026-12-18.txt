@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: the JavaScript streams equal the 32-bit affine formulas
+ok 1 - the JavaScript streams equal the 32-bit affine formulas
+  ---
+  duration_ms: 2.533618
+  type: 'test'
+  ...
+# Subtest: the streams are not disjoint by construction (each is a bijection, so eval(1) is some dev index)
+ok 2 - the streams are not disjoint by construction (each is a bijection, so eval(1) is some dev index)
+  ---
+  duration_ms: 0.515053
+  type: 'test'
+  ...
+# Subtest: held-out eval seeds (--per-family 20, as in evidence/heldout-eval) are 60 seeds from indices 1..112
+ok 3 - held-out eval seeds (--per-family 20, as in evidence/heldout-eval) are 60 seeds from indices 1..112
+  ---
+  duration_ms: 0.172277
+  type: 'test'
+  ...
+# Subtest: no held-out eval seed is a dev seed for any --per-family up to 1000
+ok 4 - no held-out eval seed is a dev seed for any --per-family up to 1000
+  ---
+  duration_ms: 1.819327
+  type: 'test'
+  ...
+# Subtest: the 30 head-to-head seeds are in neither bench stream as bench.mjs can reach it
+ok 5 - the 30 head-to-head seeds are in neither bench stream as bench.mjs can reach it
+  ---
+  duration_ms: 0.897539
+  type: 'test'
+  ...
+# Subtest: neither held-out nor head-to-head seeds are among the first 1000 seeds of the official local-test.mjs
+ok 6 - neither held-out nor head-to-head seeds are among the first 1000 seeds of the official local-test.mjs
+  ---
+  duration_ms: 0.301104
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 15.694255

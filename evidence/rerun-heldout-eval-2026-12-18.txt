@@ -1,0 +1,24 @@
+2026-12-18T13:18:34Z
+set=eval per-family=20 rules=s3.0.0 ctrl=controller.js games=600 (52.8 s)
+opponent|family            W-L-D-CRASH      win%    sets W-L-D   tickErr slow>0.8ms maxTick maxHello
+ALL|ALL                    593-7-0-0        98.8    293-0-7      0       4336       24.47   304.2
+brawler|ALL                118-2-0-0        98.3    58-0-2       0       824        16.26   220.5
+brawler|bridge             39-1-0-0         97.5    19-0-1       0       232        12.31   114.6
+brawler|city               40-0-0-0         100.0   20-0-0       0       226        16.26   148.5
+brawler|nature             39-1-0-0         97.5    19-0-1       0       366        13.89   220.5
+file:controller.js|ALL     120-0-0-0        100.0   60-0-0       0       969        24.47   222.2
+file:controller.js|bridge  40-0-0-0         100.0   20-0-0       0       277        9.71    141.0
+file:controller.js|city    40-0-0-0         100.0   20-0-0       0       312        9.36    137.4
+file:controller.js|nature  40-0-0-0         100.0   20-0-0       0       380        24.47   222.2
+holder|ALL                 118-2-0-0        98.3    58-0-2       0       823        13.92   304.2
+holder|bridge              39-1-0-0         97.5    19-0-1       0       228        13.92   102.7
+holder|city                40-0-0-0         100.0   20-0-0       0       200        13.31   106.4
+holder|nature              39-1-0-0         97.5    19-0-1       0       395        9.74    304.2
+hunter|ALL                 118-2-0-0        98.3    58-0-2       0       880        12.09   282.2
+hunter|bridge              40-0-0-0         100.0   20-0-0       0       338        12.09   135.0
+hunter|city                40-0-0-0         100.0   20-0-0       0       239        9.58    125.3
+hunter|nature              38-2-0-0         95.0    18-0-2       0       303        8.84    282.2
+random|ALL                 119-1-0-0        99.2    59-0-1       0       840        12.13   123.8
+random|bridge              39-1-0-0         97.5    19-0-1       0       329        12.13   123.8
+random|city                40-0-0-0         100.0   20-0-0       0       306        12.10   103.4
+random|nature              40-0-0-0         100.0   20-0-0       0       205        9.40    100.5

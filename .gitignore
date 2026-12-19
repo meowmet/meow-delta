@@ -1,0 +1,8 @@
+# Official SDK files are downloaded, not committed (see REPRODUCE.md)
+sdk/
+replays/
+node_modules/
+*.jsonl
+.env
+.env.*
+*.key

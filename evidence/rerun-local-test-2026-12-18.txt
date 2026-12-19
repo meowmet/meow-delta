@@ -1,0 +1,19 @@
+2026-12-18T13:18:25Z
+
+=== summary ===
+games 32  W-L-D 32-0-0  win rate 100.0%  (268 ms/game)
+  vs brawler  8-0-0
+  vs holder   8-0-0
+  vs hunter   8-0-0
+  vs random   8-0-0
+damage dealt/taken per game 442/227   refused orders per game 0.9   tick errors 0 in 0/32 games   matches aborted 0
+replays verified 32/32
+draft: mbt + mbt + mbt (your draft())
+buildings: your hulls were blocked by a building or a corner on 0.3% of their ticks (606 of 214844)
+
+=== profile (wall time in Node) ===
+hello() 32 calls  p50 11.048 ms  max 37.061 ms   draft() max 0.426 ms
+tick()  77977 calls  p50 0.005 ms  p99 0.067 ms  max 5.554 ms
+slowest ticks: 5.554 ms at tick 811 (vs hunter, seed 3668339987, side 0); 3.079 ms at tick 79 (vs holder, seed 1013904226, side 0); 2.558 ms at tick 40 (vs holder, seed 2027808452, side 1); 2.518 ms at tick 1063 (vs brawler, seed 1013904226, side 1); 2.360 ms at tick 42 (vs holder, seed 1013904226, side 1)
+WARNING: 32 tick() call(s) took over 0.8 ms here. The ladder runs your code in QuickJS, roughly 15-20x slower than Node's JIT, and stops a tick after 40 interrupt units: those ticks are likely to come back "tick: interrupted" there. Move the work into hello() (precompute) or spread it across ticks.
+rules s3.0.0 (families nature 2, city 2, bridge 1) · local-test 1.2 · the ladder uses the same engine.

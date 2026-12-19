@@ -1,0 +1,30 @@
+set=eval per-family=20 rules=s3.0.0 ctrl=controller.frozen.js games=600 (52.4 s)
+opponent|family            W-L-D-CRASH      win%    sets W-L-D   tickErr slow>0.8ms maxTick maxHello
+ALL|ALL                    593-7-0-0        98.8    293-0-7      0       4360       23.37   312.7
+brawler|ALL                118-2-0-0        98.3    58-0-2       0       851        16.88   279.6
+brawler|bridge             39-1-0-0         97.5    19-0-1       0       238        16.88   103.7
+brawler|city               40-0-0-0         100.0   20-0-0       0       222        12.12   98.3
+brawler|nature             39-1-0-0         97.5    19-0-1       0       391        12.23   279.6
+file:starter.js|ALL        120-0-0-0        100.0   60-0-0       0       827        15.91   233.2
+file:starter.js|bridge     40-0-0-0         100.0   20-0-0       0       297        8.47    92.1
+file:starter.js|city       40-0-0-0         100.0   20-0-0       0       261        14.20   131.0
+file:starter.js|nature     40-0-0-0         100.0   20-0-0       0       269        15.91   233.2
+holder|ALL                 118-2-0-0        98.3    58-0-2       0       892        16.12   263.5
+holder|bridge              39-1-0-0         97.5    19-0-1       0       249        12.10   101.5
+holder|city                40-0-0-0         100.0   20-0-0       0       286        16.12   135.2
+holder|nature              39-1-0-0         97.5    19-0-1       0       357        12.09   263.5
+hunter|ALL                 118-2-0-0        98.3    58-0-2       0       931        23.37   312.7
+hunter|bridge              40-0-0-0         100.0   20-0-0       0       304        17.52   120.2
+hunter|city                40-0-0-0         100.0   20-0-0       0       269        23.37   116.0
+hunter|nature              38-2-0-0         95.0    18-0-2       0       358        15.57   312.7
+random|ALL                 119-1-0-0        99.2    59-0-1       0       859        16.42   267.6
+random|bridge              39-1-0-0         97.5    19-0-1       0       255        8.47    104.8
+random|city                40-0-0-0         100.0   20-0-0       0       294        12.12   137.9
+random|nature              40-0-0-0         100.0   20-0-0       0       310        16.42   267.6
+L brawler nature 2168291856 side 0 hill_locked t=4800 score [136,3711]
+L brawler bridge 1908246757 side 0 eliminated t=2044 score [299,1587]
+L hunter nature 2030981471 side 1 eliminated t=1263 score [539,1352]
+L hunter nature 2168291856 side 0 hill_locked t=4721 score [304,1572]
+L holder nature 1113535789 side 0 hill_locked t=4800 score [187,936]
+L holder bridge 3757713792 side 0 eliminated t=2806 score [374,447]
+L random bridge 517502563 side 0 eliminated t=2683 score [4409,692]

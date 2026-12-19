@@ -1,0 +1,14 @@
+2026-12-18T13:18:21Z
+ok   nature seed 1250704143 side 0: W hill_locked t=4641
+ok   nature seed 1250704143 side 1: W eliminated t=1963
+ok   nature seed 2501387313 side 0: W eliminated t=1970
+ok   nature seed 2501387313 side 1: W eliminated t=3496
+ok   city seed 625362558 side 0: W eliminated t=1666
+ok   city seed 625362558 side 1: W eliminated t=1104
+ok   city seed 1876045728 side 0: L eliminated t=1572
+ok   city seed 1876045728 side 1: W hill_locked t=3821
+ok   bridge seed 3752070483 side 0: W eliminated t=2137
+ok   bridge seed 3752070483 side 1: W hill_locked t=3325
+ok   bridge seed 1415551741 side 0: W eliminated t=1373
+ok   bridge seed 1415551741 side 1: W eliminated t=1097
+all checks passed

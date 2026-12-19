@@ -1,0 +1,18 @@
+rules s3.0.0  A=controller.js  B=sdk/controller.js  seeds 30  games 60
+A games W-L-D 60-0-0  (100.0% wins)
+A sets  W-L-D 30-0-0
+by family: nature 36-0-0, city 18-0-0, bridge 6-0-0
+end reasons (A's result:reason): w:eliminated 36, w:hill_locked 24
+replays verified 60/60
+rules s3.0.1  A=controller.js  B=sdk/controller.js  seeds 30  games 60
+A games W-L-D 60-0-0  (100.0% wins)
+A sets  W-L-D 30-0-0
+by family: nature 50-0-0, city 6-0-0, bridge 4-0-0
+end reasons (A's result:reason): w:eliminated 46, w:hill_locked 14
+replays verified 60/60
+rules s3.0.1  A=sdk/controller.js  B=sdk/controller.js  seeds 30  games 60
+A games W-L-D 26-26-8  (43.3% wins)
+A sets  W-L-D 0-0-30
+by family: nature 23-23-4, city 1-1-4, bridge 2-2-0
+end reasons (A's result:reason): d:draw 6, d:eliminated 2, l:eliminated 19, l:hill_locked 7, w:eliminated 19, w:hill_locked 7
+replays verified 60/60

@@ -1,0 +1,214 @@
+TAP version 13
+# Subtest: setup: six public replays and the base replay are present
+ok 1 - setup: six public replays and the base replay are present
+  ---
+  duration_ms: 1.533584
+  type: 'test'
+  ...
+# Subtest: provenance: controller.js matches all six ladder replays (exit 0)
+ok 2 - provenance: controller.js matches all six ladder replays (exit 0)
+  ---
+  duration_ms: 1403.508757
+  type: 'test'
+  ...
+# Subtest: provenance: bot name on both sides is accepted with --side and refused without it
+ok 3 - provenance: bot name on both sides is accepted with --side and refused without it
+  ---
+  duration_ms: 440.705847
+  type: 'test'
+  ...
+# Subtest: provenance rejects: empty file (exit 1)
+ok 4 - provenance rejects: empty file (exit 1)
+  ---
+  duration_ms: 63.671076
+  type: 'test'
+  ...
+# Subtest: provenance rejects: header only (exit 1)
+ok 5 - provenance rejects: header only (exit 1)
+  ---
+  duration_ms: 57.396274
+  type: 'test'
+  ...
+# Subtest: provenance rejects: header and result, zero ticks (exit 1)
+ok 6 - provenance rejects: header and result, zero ticks (exit 1)
+  ---
+  duration_ms: 63.160587
+  type: 'test'
+  ...
+# Subtest: provenance rejects: truncated, no result line (exit 1)
+ok 7 - provenance rejects: truncated, no result line (exit 1)
+  ---
+  duration_ms: 67.540902
+  type: 'test'
+  ...
+# Subtest: provenance rejects: truncated, original result line kept (exit 1)
+ok 8 - provenance rejects: truncated, original result line kept (exit 1)
+  ---
+  duration_ms: 62.366683
+  type: 'test'
+  ...
+# Subtest: provenance rejects: malformed JSON line (exit 1)
+ok 9 - provenance rejects: malformed JSON line (exit 1)
+  ---
+  duration_ms: 61.609755
+  type: 'test'
+  ...
+# Subtest: provenance rejects: missing header (exit 1)
+ok 10 - provenance rejects: missing header (exit 1)
+  ---
+  duration_ms: 72.341038
+  type: 'test'
+  ...
+# Subtest: provenance rejects: tick line removed (gap) (exit 1)
+ok 11 - provenance rejects: tick line removed (gap) (exit 1)
+  ---
+  duration_ms: 66.130458
+  type: 'test'
+  ...
+# Subtest: provenance rejects: tick line duplicated (exit 1)
+ok 12 - provenance rejects: tick line duplicated (exit 1)
+  ---
+  duration_ms: 61.763984
+  type: 'test'
+  ...
+# Subtest: provenance rejects: tick line after the result (exit 1)
+ok 13 - provenance rejects: tick line after the result (exit 1)
+  ---
+  duration_ms: 63.900294
+  type: 'test'
+  ...
+# Subtest: provenance rejects: two result lines (exit 1)
+ok 14 - provenance rejects: two result lines (exit 1)
+  ---
+  duration_ms: 76.611314
+  type: 'test'
+  ...
+# Subtest: provenance rejects: tick without state hash (exit 1)
+ok 15 - provenance rejects: tick without state hash (exit 1)
+  ---
+  duration_ms: 65.22218
+  type: 'test'
+  ...
+# Subtest: provenance rejects: rules hash changed in header (exit 1)
+ok 16 - provenance rejects: rules hash changed in header (exit 1)
+  ---
+  duration_ms: 141.501003
+  type: 'test'
+  ...
+# Subtest: provenance rejects: seed changed in header (exit 1)
+ok 17 - provenance rejects: seed changed in header (exit 1)
+  ---
+  duration_ms: 139.190234
+  type: 'test'
+  ...
+# Subtest: provenance rejects: bot not in replay (exit 1)
+ok 18 - provenance rejects: bot not in replay (exit 1)
+  ---
+  duration_ms: 72.399423
+  type: 'test'
+  ...
+# Subtest: provenance: truncated replay with a consistent shorter result is NO MATCH (game not over)
+ok 19 - provenance: truncated replay with a consistent shorter result is NO MATCH (game not over)
+  ---
+  duration_ms: 235.04928
+  type: 'test'
+  ...
+# Subtest: provenance: one of our recorded orders changed -> orders differ at that tick
+ok 20 - provenance: one of our recorded orders changed -> orders differ at that tick
+  ---
+  duration_ms: 359.309957
+  type: 'test'
+  ...
+# Subtest: provenance: opponent orders removed on one tick -> engine hash differs at that tick
+ok 21 - provenance: opponent orders removed on one tick -> engine hash differs at that tick
+  ---
+  duration_ms: 332.424169
+  type: 'test'
+  ...
+# Subtest: provenance: one state hash changed -> engine hash differs at that tick
+ok 22 - provenance: one state hash changed -> engine hash differs at that tick
+  ---
+  duration_ms: 379.436351
+  type: 'test'
+  ...
+# Subtest: provenance: result winner changed -> NO MATCH
+ok 23 - provenance: result winner changed -> NO MATCH
+  ---
+  duration_ms: 418.945784
+  type: 'test'
+  ...
+# Subtest: provenance: result score changed -> NO MATCH
+ok 24 - provenance: result score changed -> NO MATCH
+  ---
+  duration_ms: 364.693294
+  type: 'test'
+  ...
+# Subtest: provenance: wrong rules version given -> INVALID
+ok 25 - provenance: wrong rules version given -> INVALID
+  ---
+  duration_ms: 74.959402
+  type: 'test'
+  ...
+# Subtest: provenance: controller that throws on one tick -> NO MATCH, even though the engine would record an empty order
+ok 26 - provenance: controller that throws on one tick -> NO MATCH, even though the engine would record an empty order
+  ---
+  duration_ms: 362.688009
+  type: 'test'
+  ...
+# Subtest: provenance: controller that throws in hello -> NO MATCH
+ok 27 - provenance: controller that throws in hello -> NO MATCH
+  ---
+  duration_ms: 381.614886
+  type: 'test'
+  ...
+# Subtest: provenance: controller that changes one order on tick 100 -> orders differ at tick 100
+ok 28 - provenance: controller that changes one order on tick 100 -> orders differ at tick 100
+  ---
+  duration_ms: 515.453988
+  type: 'test'
+  ...
+# Subtest: provenance: the official starter controller -> NO MATCH on every replay
+ok 29 - provenance: the official starter controller -> NO MATCH on every replay
+  ---
+  duration_ms: 885.246771
+  type: 'test'
+  ...
+# Subtest: provenance: a good and a bad replay together -> exit 1 with counts
+ok 30 - provenance: a good and a bad replay together -> exit 1 with counts
+  ---
+  duration_ms: 421.971749
+  type: 'test'
+  ...
+# Subtest: provenance: usage and setup errors -> exit 2
+ok 31 - provenance: usage and setup errors -> exit 2
+  ---
+  duration_ms: 171.975182
+  type: 'test'
+  ...
+# Subtest: head-to-head: small real run verifies every replay (exit 0)
+ok 32 - head-to-head: small real run verifies every replay (exit 0)
+  ---
+  duration_ms: 1534.423455
+  type: 'test'
+  ...
+# Subtest: head-to-head: failed replay verification -> exit 1 (fault-injection shim over the real SDK)
+ok 33 - head-to-head: failed replay verification -> exit 1 (fault-injection shim over the real SDK)
+  ---
+  duration_ms: 682.967543
+  type: 'test'
+  ...
+# Subtest: head-to-head: bad --seeds -> exit 2
+ok 34 - head-to-head: bad --seeds -> exit 2
+  ---
+  duration_ms: 149.093799
+  type: 'test'
+  ...
+1..34
+# tests 34
+# suites 0
+# pass 34
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10279.182252

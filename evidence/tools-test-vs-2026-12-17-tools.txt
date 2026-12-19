@@ -1,0 +1,916 @@
+TAP version 13
+# Subtest: setup: six public replays and the base replay are present
+ok 1 - setup: six public replays and the base replay are present
+  ---
+  duration_ms: 1.560238
+  type: 'test'
+  ...
+# Subtest: provenance: controller.js matches all six ladder replays (exit 0)
+not ok 2 - provenance: controller.js matches all six ladder replays (exit 0)
+  ---
+  duration_ms: 1399.747142
+  type: 'test'
+  location: 'work/tools.test.mjs:63:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /RESULT: 6 MATCH, 0 NO MATCH, 0 INVALID/. Input:
+    
+    'm_5470c7369065_g1.jsonl: side 1, 2441 ticks compared (2401 with orders), draft same, orders identical on every tick, engine hash matches -> MATCH\n' +
+      'm_5470c7369065_g2.jsonl: side 0, 2719 ticks compared (2679 with orders), draft same, orders identical on every tick, engine hash matches -> MATCH\n' +
+      'm_c58e7523a4a3_g1.jsonl: side 1, 1388 ticks compared (1348 with orders), draft same, orders identical on every tick, engine hash matches -> MATCH\n' +
+      'm_c58e7523a4a3_g2.jsonl: side 0, 1381 ticks compared (1341 with orders), draft same, orders identical on every tick, engine hash matches -> MATCH\n' +
+      'm_caa24899ccde_g1.jsonl: side 0, 2727 ticks compared (2687 with orders), draft same, orders identical on every tick, engine hash matches -> MATCH\n' +
+      'm_caa24899ccde_g2.jsonl: side 1, 4509 ticks compared (4469 with orders), draft same, orders identical on every tick, engine hash matches -> MATCH\n' +
+      'RESULT: the controller reproduced every recorded order in every replay given.\n'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    m_5470c7369065_g1.jsonl: side 1, 2441 ticks compared (2401 with orders), draft same, orders identical on every tick, engine hash matches -> MATCH
+    m_5470c7369065_g2.jsonl: side 0, 2719 ticks compared (2679 with orders), draft same, orders identical on every tick, engine hash matches -> MATCH
+    m_c58e7523a4a3_g1.jsonl: side 1, 1388 ticks compared (1348 with orders), draft same, orders identical on every tick, engine hash matches -> MATCH
+    m_c58e7523a4a3_g2.jsonl: side 0, 1381 ticks compared (1341 with orders), draft same, orders identical on every tick, engine hash matches -> MATCH
+    m_caa24899ccde_g1.jsonl: side 0, 2727 ticks compared (2687 with orders), draft same, orders identical on every tick, engine hash matches -> MATCH
+    m_caa24899ccde_g2.jsonl: side 1, 4509 ticks compared (4469 with orders), draft same, orders identical on every tick, engine hash matches -> MATCH
+    RESULT: the controller reproduced every recorded order in every replay given.
+    
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file://work/tools.test.mjs:67:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: provenance: bot name on both sides is accepted with --side and refused without it
+not ok 3 - provenance: bot name on both sides is accepted with --side and refused without it
+  ---
+  duration_ms: 409.157708
+  type: 'test'
+  location: 'work/tools.test.mjs:69:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /on both sides; pass --side -> INVALID/. Input:
+    
+    'both-sides.jsonl: side 0, 1388 ticks compared (856 with orders), draft DIFFERENT, orders first differ at tick 40, engine hash matches -> NO MATCH\n' +
+      'RESULT: at least one replay did not match.\n'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    both-sides.jsonl: side 0, 1388 ticks compared (856 with orders), draft DIFFERENT, orders first differ at tick 40, engine hash matches -> NO MATCH
+    RESULT: at least one replay did not match.
+    
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file://work/tools.test.mjs:71:63)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: provenance rejects: empty file (exit 1)
+not ok 4 - provenance rejects: empty file (exit 1)
+  ---
+  duration_ms: 60.305217
+  type: 'test'
+  location: 'work/tools.test.mjs:94:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    file://work/replay-provenance.mjs:60
+      const me = header.bots.findIndex((b) => b.name === opt.bot);
+                        ^
+    
+    TypeError: Cannot read properties of undefined (reading 'bots')
+        at file://work/replay-provenance.mjs:60:21
+    
+    Node.js v22.23.5
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    file://work/replay-provenance.mjs:60
+      const me = header.bots.findIndex((b) => b.name === opt.bot);
+                        ^
+    
+    TypeError: Cannot read properties of undefined (reading 'bots')
+        at file://work/replay-provenance.mjs:60:21
+    
+    Node.js v22.23.5
+    
+  operator: 'match'
+  stack: |-
+    file://work/replay-provenance.mjs:60:21
+    TestContext.<anonymous> (file://work/tools.test.mjs:99:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: provenance rejects: header only (exit 1)
+not ok 5 - provenance rejects: header only (exit 1)
+  ---
+  duration_ms: 58.703302
+  type: 'test'
+  location: 'work/tools.test.mjs:94:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    file://dl/sdk/arena-sim.mjs:4819
+        throw new Error("replay: missing header or result");
+              ^
+    
+    Error: replay: missing header or result
+        at Module.decodeReplay (file://dl/sdk/arena-sim.mjs:4819:11)
+        at file://work/replay-provenance.mjs:63:22
+    
+    Node.js v22.23.5
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    file://dl/sdk/arena-sim.mjs:4819
+        throw new Error("replay: missing header or result");
+              ^
+    
+    Error: replay: missing header or result
+        at Module.decodeReplay (file://dl/sdk/arena-sim.mjs:4819:11)
+        at file://work/replay-provenance.mjs:63:22
+    
+    Node.js v22.23.5
+    
+  operator: 'match'
+  stack: |-
+    Module.decodeReplay (file://dl/sdk/arena-sim.mjs:4819:11)
+    file://work/replay-provenance.mjs:63:22
+    TestContext.<anonymous> (file://work/tools.test.mjs:99:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: provenance rejects: header and result, zero ticks (exit 1)
+not ok 6 - provenance rejects: header and result, zero ticks (exit 1)
+  ---
+  duration_ms: 210.792018
+  type: 'test'
+  location: 'work/tools.test.mjs:94:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    header-and-result-zero-ticks.jsonl: side 1, 0 ticks compared (0 with orders), draft same, orders identical on every tick, engine hash matches -> MATCH
+    RESULT: the controller reproduced every recorded order in every replay given.
+    
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://work/tools.test.mjs:97:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: provenance rejects: truncated, no result line (exit 1)
+not ok 7 - provenance rejects: truncated, no result line (exit 1)
+  ---
+  duration_ms: 51.923782
+  type: 'test'
+  location: 'work/tools.test.mjs:94:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    file://dl/sdk/arena-sim.mjs:4819
+        throw new Error("replay: missing header or result");
+              ^
+    
+    Error: replay: missing header or result
+        at Module.decodeReplay (file://dl/sdk/arena-sim.mjs:4819:11)
+        at file://work/replay-provenance.mjs:63:22
+    
+    Node.js v22.23.5
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    file://dl/sdk/arena-sim.mjs:4819
+        throw new Error("replay: missing header or result");
+              ^
+    
+    Error: replay: missing header or result
+        at Module.decodeReplay (file://dl/sdk/arena-sim.mjs:4819:11)
+        at file://work/replay-provenance.mjs:63:22
+    
+    Node.js v22.23.5
+    
+  operator: 'match'
+  stack: |-
+    Module.decodeReplay (file://dl/sdk/arena-sim.mjs:4819:11)
+    file://work/replay-provenance.mjs:63:22
+    TestContext.<anonymous> (file://work/tools.test.mjs:99:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: provenance rejects: truncated, original result line kept (exit 1)
+not ok 8 - provenance rejects: truncated, original result line kept (exit 1)
+  ---
+  duration_ms: 257.153735
+  type: 'test'
+  location: 'work/tools.test.mjs:94:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    truncated-original-result-line-kept.jsonl: side 1, 500 ticks compared (460 with orders), draft same, orders identical on every tick, engine hash matches -> MATCH
+    RESULT: the controller reproduced every recorded order in every replay given.
+    
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://work/tools.test.mjs:97:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: provenance rejects: malformed JSON line (exit 1)
+not ok 9 - provenance rejects: malformed JSON line (exit 1)
+  ---
+  duration_ms: 59.895422
+  type: 'test'
+  location: 'work/tools.test.mjs:94:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    <anonymous_script>:1
+    {"type":"tick", broken
+                    ^
+    
+    SyntaxError: Expected double-quoted property name in JSON at position 16 (line 1 column 17)
+        at JSON.parse (<anonymous>)
+        at file://work/replay-provenance.mjs:57:85
+        at Array.map (<anonymous>)
+        at file://work/replay-provenance.mjs:57:69
+    
+    Node.js v22.23.5
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    <anonymous_script>:1
+    {"type":"tick", broken
+                    ^
+    
+    SyntaxError: Expected double-quoted property name in JSON at position 16 (line 1 column 17)
+        at JSON.parse (<anonymous>)
+        at file://work/replay-provenance.mjs:57:85
+        at Array.map (<anonymous>)
+        at file://work/replay-provenance.mjs:57:69
+    
+    Node.js v22.23.5
+    
+  operator: 'match'
+  stack: |-
+    JSON.parse (<anonymous>)
+    file://work/replay-provenance.mjs:57:85
+    Array.map (<anonymous>)
+    file://work/replay-provenance.mjs:57:69
+    TestContext.<anonymous> (file://work/tools.test.mjs:99:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: provenance rejects: missing header (exit 1)
+not ok 10 - provenance rejects: missing header (exit 1)
+  ---
+  duration_ms: 82.560972
+  type: 'test'
+  location: 'work/tools.test.mjs:94:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    file://work/replay-provenance.mjs:60
+      const me = header.bots.findIndex((b) => b.name === opt.bot);
+                        ^
+    
+    TypeError: Cannot read properties of undefined (reading 'bots')
+        at file://work/replay-provenance.mjs:60:21
+    
+    Node.js v22.23.5
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    file://work/replay-provenance.mjs:60
+      const me = header.bots.findIndex((b) => b.name === opt.bot);
+                        ^
+    
+    TypeError: Cannot read properties of undefined (reading 'bots')
+        at file://work/replay-provenance.mjs:60:21
+    
+    Node.js v22.23.5
+    
+  operator: 'match'
+  stack: |-
+    file://work/replay-provenance.mjs:60:21
+    TestContext.<anonymous> (file://work/tools.test.mjs:99:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: provenance rejects: tick line removed (gap) (exit 1)
+not ok 11 - provenance rejects: tick line removed (gap) (exit 1)
+  ---
+  duration_ms: 273.613165
+  type: 'test'
+  location: 'work/tools.test.mjs:94:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    tick-line-removed-gap-.jsonl: side 1, 1387 ticks compared (1347 with orders), draft same, orders first differ at tick 104, engine hash first differs at tick 101 -> NO MATCH
+    RESULT: at least one replay did not match.
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    tick-line-removed-gap-.jsonl: side 1, 1387 ticks compared (1347 with orders), draft same, orders first differ at tick 104, engine hash first differs at tick 101 -> NO MATCH
+    RESULT: at least one replay did not match.
+    
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file://work/tools.test.mjs:99:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: provenance rejects: tick line duplicated (exit 1)
+not ok 12 - provenance rejects: tick line duplicated (exit 1)
+  ---
+  duration_ms: 266.596506
+  type: 'test'
+  location: 'work/tools.test.mjs:94:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    tick-line-duplicated.jsonl: side 1, 1389 ticks compared (1349 with orders), draft same, orders first differ at tick 103, engine hash first differs at tick 100 -> NO MATCH
+    RESULT: at least one replay did not match.
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    tick-line-duplicated.jsonl: side 1, 1389 ticks compared (1349 with orders), draft same, orders first differ at tick 103, engine hash first differs at tick 100 -> NO MATCH
+    RESULT: at least one replay did not match.
+    
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file://work/tools.test.mjs:99:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: provenance rejects: tick line after the result (exit 1)
+not ok 13 - provenance rejects: tick line after the result (exit 1)
+  ---
+  duration_ms: 404.92399
+  type: 'test'
+  location: 'work/tools.test.mjs:94:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    tick-line-after-the-result.jsonl: side 1, 1388 ticks compared (1348 with orders), draft same, orders identical on every tick, engine hash matches -> MATCH
+    RESULT: the controller reproduced every recorded order in every replay given.
+    
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://work/tools.test.mjs:97:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: provenance rejects: two result lines (exit 1)
+not ok 14 - provenance rejects: two result lines (exit 1)
+  ---
+  duration_ms: 465.970599
+  type: 'test'
+  location: 'work/tools.test.mjs:94:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    two-result-lines.jsonl: side 1, 1388 ticks compared (1348 with orders), draft same, orders identical on every tick, engine hash matches -> MATCH
+    RESULT: the controller reproduced every recorded order in every replay given.
+    
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://work/tools.test.mjs:97:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: provenance rejects: tick without state hash (exit 1)
+not ok 15 - provenance rejects: tick without state hash (exit 1)
+  ---
+  duration_ms: 453.93187
+  type: 'test'
+  location: 'work/tools.test.mjs:94:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    tick-without-state-hash.jsonl: side 1, 1388 ticks compared (1348 with orders), draft same, orders identical on every tick, engine hash first differs at tick 7 -> NO MATCH
+    RESULT: at least one replay did not match.
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    tick-without-state-hash.jsonl: side 1, 1388 ticks compared (1348 with orders), draft same, orders identical on every tick, engine hash first differs at tick 7 -> NO MATCH
+    RESULT: at least one replay did not match.
+    
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file://work/tools.test.mjs:99:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: provenance rejects: rules hash changed in header (exit 1)
+not ok 16 - provenance rejects: rules hash changed in header (exit 1)
+  ---
+  duration_ms: 392.844424
+  type: 'test'
+  location: 'work/tools.test.mjs:94:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    rules-hash-changed-in-header.jsonl: side 1, 1388 ticks compared (1348 with orders), draft same, orders identical on every tick, engine hash matches -> MATCH
+    RESULT: the controller reproduced every recorded order in every replay given.
+    
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://work/tools.test.mjs:97:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: provenance rejects: seed changed in header (exit 1)
+ok 17 - provenance rejects: seed changed in header (exit 1)
+  ---
+  duration_ms: 309.782031
+  type: 'test'
+  ...
+# Subtest: provenance rejects: bot not in replay (exit 1)
+not ok 18 - provenance rejects: bot not in replay (exit 1)
+  ---
+  duration_ms: 76.076707
+  type: 'test'
+  location: 'work/tools.test.mjs:94:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    bot-not-in-replay.jsonl: bot meow-tank-division not in this replay
+    RESULT: at least one replay did not match.
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    bot-not-in-replay.jsonl: bot meow-tank-division not in this replay
+    RESULT: at least one replay did not match.
+    
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file://work/tools.test.mjs:99:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: provenance: truncated replay with a consistent shorter result is NO MATCH (game not over)
+not ok 19 - provenance: truncated replay with a consistent shorter result is NO MATCH (game not over)
+  ---
+  duration_ms: 236.337443
+  type: 'test'
+  location: 'work/tools.test.mjs:104:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    short-consistent.jsonl: side 1, 500 ticks compared (460 with orders), draft same, orders identical on every tick, engine hash matches -> MATCH
+    RESULT: the controller reproduced every recorded order in every replay given.
+    
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://work/tools.test.mjs:107:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: provenance: one of our recorded orders changed -> orders differ at that tick
+ok 20 - provenance: one of our recorded orders changed -> orders differ at that tick
+  ---
+  duration_ms: 438.921297
+  type: 'test'
+  ...
+# Subtest: provenance: opponent orders removed on one tick -> engine hash differs at that tick
+ok 21 - provenance: opponent orders removed on one tick -> engine hash differs at that tick
+  ---
+  duration_ms: 435.082931
+  type: 'test'
+  ...
+# Subtest: provenance: one state hash changed -> engine hash differs at that tick
+ok 22 - provenance: one state hash changed -> engine hash differs at that tick
+  ---
+  duration_ms: 383.754206
+  type: 'test'
+  ...
+# Subtest: provenance: result winner changed -> NO MATCH
+not ok 23 - provenance: result winner changed -> NO MATCH
+  ---
+  duration_ms: 469.657199
+  type: 'test'
+  location: 'work/tools.test.mjs:130:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    winner.jsonl: side 1, 1388 ticks compared (1348 with orders), draft same, orders identical on every tick, engine hash matches -> MATCH
+    RESULT: the controller reproduced every recorded order in every replay given.
+    
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://work/tools.test.mjs:132:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: provenance: result score changed -> NO MATCH
+not ok 24 - provenance: result score changed -> NO MATCH
+  ---
+  duration_ms: 504.264142
+  type: 'test'
+  location: 'work/tools.test.mjs:134:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    score.jsonl: side 1, 1388 ticks compared (1348 with orders), draft same, orders identical on every tick, engine hash matches -> MATCH
+    RESULT: the controller reproduced every recorded order in every replay given.
+    
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://work/tools.test.mjs:136:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: provenance: wrong rules version given -> INVALID
+not ok 25 - provenance: wrong rules version given -> INVALID
+  ---
+  duration_ms: 89.153425
+  type: 'test'
+  location: 'work/tools.test.mjs:138:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /replay rules s3.0.1, given s3.0.0 -> INVALID/. Input:
+    
+    'm_c58e7523a4a3_g1.jsonl: replay rules s3.0.1, given s3.0.0\n' +
+      'RESULT: at least one replay did not match.\n'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    m_c58e7523a4a3_g1.jsonl: replay rules s3.0.1, given s3.0.0
+    RESULT: at least one replay did not match.
+    
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file://work/tools.test.mjs:141:42)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: provenance: controller that throws on one tick -> NO MATCH, even though the engine would record an empty order
+not ok 26 - provenance: controller that throws on one tick -> NO MATCH, even though the engine would record an empty order
+  ---
+  duration_ms: 394.906853
+  type: 'test'
+  location: 'work/tools.test.mjs:145:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /controller tick 50 threw: boom/. Input:
+    
+    'm_c58e7523a4a3_g1.jsonl: side 1, 1388 ticks compared (1348 with orders), draft same, orders first differ at tick 50, engine hash matches -> NO MATCH\n' +
+      'RESULT: at least one replay did not match.\n'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    m_c58e7523a4a3_g1.jsonl: side 1, 1388 ticks compared (1348 with orders), draft same, orders first differ at tick 50, engine hash matches -> NO MATCH
+    RESULT: at least one replay did not match.
+    
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file://work/tools.test.mjs:148:42)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: provenance: controller that throws in hello -> NO MATCH
+not ok 27 - provenance: controller that throws in hello -> NO MATCH
+  ---
+  duration_ms: 180.498963
+  type: 'test'
+  location: 'work/tools.test.mjs:150:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /hello threw: hello boom/. Input:
+    
+    '<anonymous_script>:542\n' +
+      "const c = globalThis.controller, h0 = c.hello; c.hello = (h) => { h0.call(c, h); throw new Error('hello boom'); };\n" +
+      '                                                                                       ^\n' +
+      '\n' +
+      'Error: hello boom\n' +
+      '    at c.hello (eval at loadController (file://work/replay-provenance.mjs:36:3), <anonymous>:542:88)\n' +
+      '    at file://work/replay-provenance.mjs:73:5\n' +
+      '\n' +
+      'Node.js v22.23.5\n'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    <anonymous_script>:542
+    const c = globalThis.controller, h0 = c.hello; c.hello = (h) => { h0.call(c, h); throw new Error('hello boom'); };
+                                                                                           ^
+    
+    Error: hello boom
+        at c.hello (eval at loadController (file://work/replay-provenance.mjs:36:3), <anonymous>:542:88)
+        at file://work/replay-provenance.mjs:73:5
+    
+    Node.js v22.23.5
+    
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file://work/tools.test.mjs:153:42)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: provenance: controller that changes one order on tick 100 -> orders differ at tick 100
+ok 28 - provenance: controller that changes one order on tick 100 -> orders differ at tick 100
+  ---
+  duration_ms: 395.579627
+  type: 'test'
+  ...
+# Subtest: provenance: the official starter controller -> NO MATCH on every replay
+ok 29 - provenance: the official starter controller -> NO MATCH on every replay
+  ---
+  duration_ms: 780.033998
+  type: 'test'
+  ...
+# Subtest: provenance: a good and a bad replay together -> exit 1 with counts
+not ok 30 - provenance: a good and a bad replay together -> exit 1 with counts
+  ---
+  duration_ms: 392.610046
+  type: 'test'
+  location: 'work/tools.test.mjs:164:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /RESULT: 1 MATCH, 0 NO MATCH, 1 INVALID of 2/. Input:
+    
+    'm_c58e7523a4a3_g1.jsonl: side 1, 1388 ticks compared (1348 with orders), draft same, orders identical on every tick, engine hash matches -> MATCH\n' +
+      'file://work/replay-provenance.mjs:60\n' +
+      '  const me = header.bots.findIndex((b) => b.name === opt.bot);\n' +
+      '                    ^\n' +
+      '\n' +
+      "TypeError: Cannot read properties of undefined (reading 'bots')\n" +
+      '    at file://work/replay-provenance.mjs:60:21\n' +
+      '\n' +
+      'Node.js v22.23.5\n'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    m_c58e7523a4a3_g1.jsonl: side 1, 1388 ticks compared (1348 with orders), draft same, orders identical on every tick, engine hash matches -> MATCH
+    file://work/replay-provenance.mjs:60
+      const me = header.bots.findIndex((b) => b.name === opt.bot);
+                        ^
+    
+    TypeError: Cannot read properties of undefined (reading 'bots')
+        at file://work/replay-provenance.mjs:60:21
+    
+    Node.js v22.23.5
+    
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file://work/tools.test.mjs:166:42)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: provenance: usage and setup errors -> exit 2
+not ok 31 - provenance: usage and setup errors -> exit 2
+  ---
+  duration_ms: 122.519917
+  type: 'test'
+  location: 'work/tools.test.mjs:168:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    1 !== 2
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 2
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://work/tools.test.mjs:170:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: head-to-head: small real run verifies every replay (exit 0)
+ok 32 - head-to-head: small real run verifies every replay (exit 0)
+  ---
+  duration_ms: 1440.528102
+  type: 'test'
+  ...
+# Subtest: head-to-head: failed replay verification -> exit 1 (fault-injection shim over the real SDK)
+not ok 33 - head-to-head: failed replay verification -> exit 1 (fault-injection shim over the real SDK)
+  ---
+  duration_ms: 666.265448
+  type: 'test'
+  location: 'work/tools.test.mjs:180:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    rules s3.0.0  A=work/controller.js  B=dl/sdk/controller.js  seeds 1  games 2
+    A games W-L-D 2-0-0  (100.0% wins)
+    A sets  W-L-D 1-0-0
+    by family: nature 2-0-0
+    end reasons (A's result:reason): w:eliminated 2
+    replays verified 0/2
+    
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://work/tools.test.mjs:184:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: head-to-head: bad --seeds -> exit 2
+not ok 34 - head-to-head: bad --seeds -> exit 2
+  ---
+  duration_ms: 60.923251
+  type: 'test'
+  location: 'work/tools.test.mjs:186:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 2
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 2
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://work/tools.test.mjs:187:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..34
+# tests 34
+# suites 0
+# pass 8
+# fail 26
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 12258.118575

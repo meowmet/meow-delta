@@ -1,0 +1,30 @@
+m_5470c7369065_g1.jsonl me side 1 drafts [["mbt","mbt","mbt"],["mbt","mbt","mbt"]] result {"type":"result","winner":0,"reason":"eliminated","ticks":2441,"score":[2067,1215]}
+  my deaths 916,1521,2441 | opp deaths 1267,2102
+  hill owner ticks: me 246 opp 510
+  my hold runs >100: 2111+246
+  hillState samples: 0,450,499,500,501,600
+m_5470c7369065_g2.jsonl me side 0 drafts [["mbt","mbt","mbt"],["mbt","mbt","mbt"]] result {"type":"result","winner":0,"reason":"eliminated","ticks":2719,"score":[267,1676]}
+  my deaths 862,1818 | opp deaths 1245,2065,2719
+  hill owner ticks: me 0 opp 419
+  my hold runs >100: 
+  hillState samples: 0,450,499,500,501,600
+m_c58e7523a4a3_g1.jsonl me side 1 drafts [["mbt","mbt","missile"],["mbt","mbt","mbt"]] result {"type":"result","winner":0,"reason":"eliminated","ticks":1388,"score":[3356,548]}
+  my deaths 745,990,1388 | opp deaths 906
+  hill owner ticks: me 0 opp 830
+  my hold runs >100: 
+  hillState samples: 0,450,499,500,501,600
+m_c58e7523a4a3_g2.jsonl me side 0 drafts [["mbt","mbt","mbt"],["mbt","mbt","missile"]] result {"type":"result","winner":1,"reason":"eliminated","ticks":1381,"score":[474,3436]}
+  my deaths 734,1057,1381 | opp deaths 931,1216
+  hill owner ticks: me 0 opp 850
+  my hold runs >100: 
+  hillState samples: 0,450,499,500,501,600
+m_caa24899ccde_g1.jsonl me side 0 drafts [["mbt","mbt","mbt"],["mbt","mbt","mbt"]] result {"type":"result","winner":0,"reason":"eliminated","ticks":2727,"score":[6056,7312]}
+  my deaths  | opp deaths 1229,1971,2727
+  hill owner ticks: me 1434 opp 728
+  my hold runs >100: 1294+1433
+  hillState samples: 0,450,499,500,501,600
+m_caa24899ccde_g2.jsonl me side 1 drafts [["mbt","mbt","mbt"],["mbt","mbt","mbt"]] result {"type":"result","winner":1,"reason":"eliminated","ticks":4509,"score":[9266,9642]}
+  my deaths 1844,4423 | opp deaths 1019,1998,4509
+  hill owner ticks: me 2337 opp 1354
+  my hold runs >100: 1108+783 2007+1554
+  hillState samples: 0,450,499,500,501,600
